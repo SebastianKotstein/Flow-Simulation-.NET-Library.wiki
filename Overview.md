@@ -1,5 +1,7 @@
 # Overview
+<p style="text-align: center;">
 Intralogistics in a modern manufacturing area consists of multiple different elements and especially various individual processing steps which are linked to each other. In the course of a simulation, these processes in intralogistics are modelled, benchmarked and optimized by measuring and analyzing material flows.  The elements provided by this library for modelling and designing a simulation are oriented on the real conditions of a manufacturing environment and can be separated into three categories:
+</p>
 
 ## Material & Working Packages (Entity & Bundle):
 Simulating a material flow without material is pointless. Hence, the library provides a class called Entity whose instances can be considered as a units of material. It is your decision, to define the exact meaning of such a unit, e.g. in terms of material quantity. An instance of Entity could represent 200 screws, 10 tons of stel or whatever you want to simulate. To achieve a higher granularity between different types of materials, you could also define additional classes extending Entity where each class represents another type of material.
