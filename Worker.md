@@ -14,8 +14,9 @@ The following section introduces two special types of Workers as well as a gener
 <p align="justify">
 A Delay Worker processes a Bundle without modifying it. This means that the Bundle is kept unaltered, but the processing steps takes a predefined period of time (ticks). Hence, it is called Delay Worker, because the Worker just delays the Bundle. Per processing step only one Bundle is processed by one Delay Worker (but multiple Workers can be assigned to Processor for parallel processing). There are two ways how the duration for processing one Bundle can be defined:
 <ul>
-<li><b>Statically:</b> The duration is defined with each Worker and the same for all Bundles being processed by this specific instance of Worker.</li>
-<li><b>Dynamically:</b> The duration is defined over the header of an incoming Bundle. The Worker reads this header and applies the stored duration. Hence, the duration is dynamic for each instance of Bundle depending on the set header value. Use an Abstract or Static Attribute Setter to set the duration header before passing the Bundle to the underlying Processor.</li>
-<ul><br>
+<li><b>Statically:</b><br> The duration is defined with each Worker and the same for all Bundles being processed by this specific instance of Worker.</li>
+<li><b>Dynamically:</b><br> The duration is defined over the header of an incoming Bundle. The Worker reads this header and applies the stored duration. Hence, the duration is dynamic for each instance of Bundle depending on the set header value. Use an Abstract or Static Attribute Setter to set the duration header before passing the Bundle to the underlying Processor.</li>
+</ul>
+<br>
 Regardless of these two ways, it can be specified (with each Worker) whether the duration value is applied for the whole Bundle (i.e. duration per Bundle) or multiplied by the number for underlying Entites (i.e. duration per Entity).
 </p>
