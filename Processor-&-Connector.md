@@ -48,7 +48,7 @@ SimpleProcessor inherits from Processor and implements the three methods Update(
 <b>Repository:</b><br>
 Repository implements the methods defined in IUnit but not those methods of IFilter or Processor since Repository does not have any Worker nor a mechanism for receiving a clock signal. Moreover, the methods for setting and getting a successor, which are defined in IUnit are not implemented (a NotImplementedException will be thrown if these methods are called), since a Repository has no successor. The class contains only an attribute for storing Bundles in a queue (FIFO) encapsulated by methods for inserting (In(Bundle)), taking and counting Bundles.
 </p>
-<h2>Connector></h2>
+<h2>Connector</h2>
 <p align="justify">
 A Connector can be used to link two or multiple Processors to each other such that a sequence of steps can be formed. Since there are cases where a production process is not just a linear sequence of steps, the library provides different types of Connectors (i.e. not only a “straight-forward connector”), e.g. a Router having multiple targets. In comparison to a Processor, a Connector is not driven by a clock signal, but immediately forwards or modifies (depending on the Connector type) an incoming Bundle. Since Processors and Connectors are of the same root type, namely IUnit, they can be linked arbitrarily. Processors can be direct linked to each other as well as a Connector can be linked to one another Connector.
 </p>
