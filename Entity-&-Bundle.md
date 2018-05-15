@@ -1,9 +1,9 @@
 <h1>Entity & Bundle</h1>
-<p align="justity">
+<p align="justify">
 This library is specialized on the simulation of material flows in intralogistics. Therefore, the library provides base classes for simulating any kind of material and especially a mechanism how these materials are passed from step to step for processing. The following sections deals with the definition and implementation of materials, so-called Entities, and how they are grouped into work packages, so-called Bundles, such that they are passed from one step to another for processing.
 </p>
 <h2> Entity</h2>
-<p align="justity">
+<p align="justify">
 An Entity represents material which flows through the simulation and which might be processed by a processing step. Since this library aims to provide a code base for every kind of material flow simulations, the characteristics of a material is not further specified. Hence, the class Entity does not define any additional attributes or methods with exception of an identifier which can be set optionally for identifying an Entity flowing though the processing steps. In general, it is intended that for a high-detail simulation different types of materials are implemented by different classes extending Entity. 
 <br><br>
 <b>Example:</b><br>
