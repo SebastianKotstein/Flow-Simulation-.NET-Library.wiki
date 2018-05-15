@@ -19,4 +19,33 @@ A Delay Worker processes a Bundle without modifying it. This means that the Bund
 </ul>
 <br>
 Regardless of these two ways, it can be specified (with each Worker) whether the duration value is applied for the whole Bundle (i.e. duration per Bundle) or multiplied by the number for underlying Entites (i.e. duration per Entity).
+<br><br>
+<b>Example:</b><br>
+It takes 500 ticks to process a Bundle with 10 Entities if the duration is set to 50 ticks and the duration is applied for one Entity. After 500 ticks the whole Bundle including the 10 Entities is passed to the next step and the Workers takes the next Bundle out of the input buffer or goes to idle if there is no further work.
+<br><br>
+<b>Usage:</b><br>
+Delay Workers can be used for simulation in which the duration of a pure material flow without any changes of the material/simulation production process is measured and analyzed.
 </p>
+<h2>Transport Worker</h2>
+<p align="justify">
+The Transport Worker behaves similarly to the Delay Worker and represents a Worker transporting Bundles from one step to another (where the transport step is considered as a separate step, not a Connector). For a realistic simulation this means, that two durations must be considered. A transport route consists of two components, the way from source to target (away) having the Bundle loaded and the way back to the source, before a new Bundle can be loaded. Since Transport Worker is only a representation and does not actually move between the steps (the Worker is permanently assigned to the transport processing step), it is necessary that a Bundle is passed to the next step after the away-duration has been elapsed, but then the Transport Worker has to wait for a second period of time (way back-duration) until the next Bundle can be loaded and processed.<br>
+In comparison to the Delay Worker, it is possible to define these two duration statically with each Transport Worker instance or dynamically per Bundle header, but it is not possible to apply the duration per Entity.
+</p>
+<h2>(Abstract) Worker</h2>
+<p align="justify">
+The Abstract Worker represents a generic Worker and can be implemented based on the needs for the simulation. The abstract class Worker cannot be instantiated and is the base for Delay Worker and Transport Worker. 
+</p>
+<h2>Implementation</h2>
+<p align="justify">
+The classes TransportWorker and DelayWorker extend from the base but abstract class Worker (representing the abstract Worker introduced in chapter X). The abstract Worker class has attributes for storing the state of the Worker, its identifier and for referencing the underlying Processor. The latter is needed for taking Bundles out of the input pipe of the Processor (by calling Host.Take()) or pass a processed Bundle to the successor of the Processor (by calling Host.Sucessor.In(Bundle)). These attributes are encapsulated by property methods (getter and setter) and methods for changing the state manually (Pause() and Continue()).<br><br>
+The class DelayWorker extends the abstract class Worker by adding attributes for the specified duration (ticks) or the header name where the duration can be read from and flags indicating where the duration should be taken from (statically or dynamically) and whether the duration should be applied per Bundle or per Entity (for details see chapter X). These attributes are encapsulated by property methods (getter) and two special methods for setting the duration:<br><br>
+The method SetDuration is overloaded and exists with two types of parameter lists. With the method SetDuration(long, bool) the duration can be set statically where the first parameter is the duration value (ticks) and the second parameter is the flag indicating whether the duration should be applied per Bundle or per Entity. The second method SetDuration(string, bool) does the same but sets the duration dynamically by specifying the name of the header as the first parameter where the duration can be read from. <br><br>
+Furthermore, the abstract methods Update(long), Count() and EntityCount() are implemented together with attributes for storing the Bundle which is currently processed as well as an internal counter for maintaining the progress of processing the current Bundle.<br><br>
+The class TransportWorker has similar attributes and methods like DelayWorker and also extends from Worker. Nevertheless, it defines two types of durations stored in two attributes, but both durations are applied per Bundle (the option that the durations are applied per Entity are not given). Durations can be read from header values, hence there are four overloaded methods for setting the duration.<br><br>
+The class diagram of the Worker classes is illustrated in figure X.
+</p>
+
+
+
+
+
