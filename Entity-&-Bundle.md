@@ -12,7 +12,7 @@ Consider the following scenario: You want to simulate the material flow in a pro
 <h2>Bundle</h2>
 <p align="justify">
 A Bundle is considered as working package which is processed at each processing step and passed from one step to another. Furthermore, it is a container for Entities meaning that one or multiple instances of Entity (or sub types of Entity) are attached to one Bundle and passed from one step to another as well. Additionally, variable headers (key-value-pairs) can be added to an instance of Bundle containing information for the next processing step or a Connector between two steps for instance.
-<br>
+<br><br>
 <b>Example:</b><br>
 An instance of Bundle might represent a shipment containing different kinds and amounts of materials represented by instances of sub types of Entity. In the course of the first processing step, the shipment (Bundle) is accepted at the goods receiving. Then the whole shipment with its underlying materials is passed to the next processing step where all contained materials are scanned (e.g. each ID of Entity is registered). Then the shipment is split into smaller packages (this means that the initial instance of Bundle is split into multiple Bundles containing a predefined portion of the materials (Entities) of the initial Bundle, see Splitter in chapter X) such that a forklift can bring the materials in multiple iterations with one Bundle per iteration to a repository. For all three steps – goods receiving, scanning and transport – the Bundle represents a working package containing instances of sub types of Entity representing the material which is processed and forwarded to the next step.
 </p>
