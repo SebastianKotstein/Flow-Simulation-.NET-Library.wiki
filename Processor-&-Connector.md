@@ -10,18 +10,18 @@ In the following sections three types of supported Processors are introduced.
 </p>
 
 <h3>Simple Processor</h3>
-<p allign="justify">
+<p align="justify">
 As the name implies, the Simple Processor is the simplest form of implementing a Processor. The actual processing step is not further specified, but delegated (i.e. out-sourced) directly to the assigned Workers. From a technical point of view, this means that the Simple Processor has a list of assigned workers including methods for maintaining them. The clock signal is forwarded by calling the Update(long) method of each assigned Worker (in the same order as they are assigned in the list). Moreover, the Simple Processor has an input buffer for incoming Bundles waiting for processing. If a Worker is in idle state (e.g. it has just finished processing its last Bundle and has nothing to do), the Worker takes the longest waiting Bundle (first in first out principle) out of the input buffer for processing.
 <br><br>
 <b>Example:</b><br>
 An instance of a Simple Processor can be used to simulate a scanning process. Each incoming Bundle represents a shipment containing 100 Entity objects which should be scanned. The scanning process takes 5 ticks per Entity respectively 500 ticks per shipment. Two Workers are assigned to this instance of Simple Processor; each Worker can process one shipment at the same time. At the beginning of the simulation, 7 shipments with 100 Entity objects each are placed in the input buffer. The following table X shows the workload of the workers at a specific time (in ticks).
 </p>
 <h3>(Abstract) Processor</h3>
-<p allign="justify">
+<p align="justify">
 In comparison to the Simple Processor, this library provides also a more generic, abstract version of a Processor. Similar to the Simple Processor it contains a list of assigned Workers (including methods for maintaining them) as well as an input buffer for incoming Bundles, but the Update(long) method is unimplemented (i.e. abstract) such that individual requirements for a processing step can be implemented.
 </p>
 <h3>Repository</h3>
-<p allign="justify">
+<p align="justify">
 From a technical point of view, a Repository is neither a Processor nor a Connector. It has more in common with a Processor than a Connector. A Repository consists only of an input buffer without any mechanism for receiving clock signals nor managing any workers. Bundles can be stored in this input buffer and taken out manually by another component/step.
 <br><br>
 <b>Usage:</b><br>
@@ -29,7 +29,7 @@ An instance of Repository can be used as a sink of a flow or as a clock-independ
 </p>
 
 <h3>Implementation</h3>
-<p allign="justify">
+<p align="justify">
 The implementation of the processing part encompasses two interfaces and tree classes which are explained in the following section:
 <br><br>
 <b>IUnit:</b><br>
