@@ -48,6 +48,47 @@ SimpleProcessor inherits from Processor and implements the three methods Update(
 <b>Repository:</b><br>
 Repository implements the methods defined in IUnit but not those methods of IFilter or Processor since Repository does not have any Worker nor a mechanism for receiving a clock signal. Moreover, the methods for setting and getting a successor, which are defined in IUnit are not implemented (a NotImplementedException will be thrown if these methods are called), since a Repository has no successor. The class contains only an attribute for storing Bundles in a queue (FIFO) encapsulated by methods for inserting (In(Bundle)), taking and counting Bundles.
 </p>
+<h2>Connector></h2>
+<p align="justify">
+A Connector can be used to link two or multiple Processors to each other such that a sequence of steps can be formed. Since there are cases where a production process is not just a linear sequence of steps, the library provides different types of Connectors (i.e. not only a “straight-forward connector”), e.g. a Router having multiple targets. In comparison to a Processor, a Connector is not driven by a clock signal, but immediately forwards or modifies (depending on the Connector type) an incoming Bundle. Since Processors and Connectors are of the same root type, namely IUnit, they can be linked arbitrarily. Processors can be direct linked to each other as well as a Connector can be linked to one another Connector.
+</p>
+<h3>Straight Forward Connector</h3>
+<p align="justify">
+As a Processor can be directly linked to another Processor, there is no need for a dedicated Connector class implementing a straight-forward connection with one source and one target. Instead the target Processor is set as the successor of the source Processor (see IUnit.Sucessor(IUnit)).
+</p>
+<h3>Splitter</h3>
+<p align="justify">
+A Splitter is a special Connector which splits an incoming Bundle into multiple sub Bundles by distributing the contained Entity objects of the incoming Bundle. The preferred size (number of Entites per Bundle) is specified. It is not necessary that the preferred size is a divider of the total number of Entities in the incoming Bundle without any remainder. If you specify 30 as the preferred size and there is an incoming Bundle having Entities for instance, then the Splitter will create four new Bundles: The first 30 Entities of the incoming Bundle will be distributed to the first Bundle, the next 30 Entities to the second Bundle and the following 30 Entities to the third Bundle. The remaining 10 Entities are distributed to the last Bundle which will be smaller than the other generated Bundles. Note that all header set in the incoming Bundle vanish after splitting.
+</p>
+<h3>Merger</h3>
+<p align="justify">
+A Merger is the counterpart to a Splitter. It buffers incoming Bundles and merges them to one new Bundle. The preferred size is specified. However, in comparison to the Splitter, it refers to the number of Bundles which should be merged instead the number of underlying Entities. Note that the Merger waits until the preferred number of Bundles has been received before a new Bundle is generated and forwarded. This might block the whole simulation and might result into a bottleneck. Furthermore, note that all header set in the incoming Bundles vanish after merging.
+</p>
+<h3>Static Attribute Setter</h3>
+<p align="justify">
+As already mentioned in chapter X, headers can be added to a Bundle containing processing information or being relevant for routing decision. A Static Attribute Setter is a straight-forward Connector (i.e. connecting a source with a target) which adds a set of key-value pairs as headers to each Bundle flowing through this Connector. Existing headers will be overwritten. 
+<br><br>
+<b>Usage:</b><br>
+The Static Attribute Setter as well as the abstract Attribute Setter are used to set the duration (ticks) for the next processing steps or are followed by a Router which reads the set header and routes the Bundle depending on the header value.
+</p>
+<h3>(Abstract) Attribute Setter</h3>
+<p align="justify">
+The library includes an abstract version of the Static Attribute Setter where In(Bundle) is abstract and can be implemented based on your requirements. This allows to set individual header values depending on the analyzed characteristics of an incoming Bundle.
+<br><br>
+<b>Example:</b><br>
+Consider the following scenario: Bundles should be routed to different assembly lines depending on the number of contained Entities. In(Bundle) checks the number of Entities for each incoming Bundle. If the number is lower than or equals 50, a header is added saying that the Bundle should be routed to Assembly Line A. If the number is higher than 50, a header is added saying that the Bundle should be routed to Assembly Line B. The following Router checks the header value and routes the Bundle to Assembly Line A or Assembly Line B.
+</p>
+<h3>Router</h3>
+<p align="justify">
+A Router routes an incoming Bundle to one of its known destinations depending on the value of a specified header of the Bundle. Each route is a tuple of the value the header must have and the target being type of IUnit. Furthermore, a default route can be set which is applied if no other route matches the header value.
+</p>
+<h3>Implementation</h3>
+<p align="justify">
+The implementation of the connecting part encompasses two interfaces and five classes. These five classes represent the previously presented Connectors. The class diagram is illustrated in figure X.
+</p>
+
+
+
 
 
 
